@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment - MediHelp</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-heartbeat"></i>
+        <span>MediHelp</span>
+      </div>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+        <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+        <a href="book.html" class="nav-link active"><i class="fas fa-calendar-plus"></i> Book</a>
+        <a href="contact.html" class="nav-link"><i class="fas fa-envelope"></i> Contact</a>
+        <button id="themeToggle" class="theme-btn"><i class="fas fa-moon"></i></button>
+      </nav>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="booking">
+    <h2 class="booking-title">
+      <i class="fas fa-calendar-check"></i> Book Your Appointment
+    </h2>
+    
+    <form id="appointmentForm" onsubmit="submitBooking(event)">
+      <div class="form-group">
+        <label for="name">
+          <i class="fas fa-user"></i> Full Name
+        </label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">
+          <i class="fas fa-envelope"></i> Email Address
+        </label>
+        <input type="email" id="email" name="email" placeholder="Enter your email address" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">
+          <i class="fas fa-phone"></i> Phone Number
+        </label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required />
+      </div>
+
+      <div class="form-group">
+        <label for="date">
+          <i class="fas fa-calendar-alt"></i> Preferred Date
+        </label>
+        <input type="date" id="date" name="date" required />
+      </div>
+
+      <div class="form-group">
+        <label for="time">
+          <i class="fas fa-clock"></i> Preferred Time
+        </label>
+        <select id="time" name="time" required>
+          <option value="">-- Select Time --</option>
+          <option value="09:00">09:00 AM</option>
+          <option value="10:00">10:00 AM</option>
+          <option value="11:00">11:00 AM</option>
+          <option value="12:00">12:00 PM</option>
+          <option value="14:00">02:00 PM</option>
+          <option value="15:00">03:00 PM</option>
+          <option value="16:00">04:00 PM</option>
+          <option value="17:00">05:00 PM</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="department">
+          <i class="fas fa-stethoscope"></i> Department
+        </label>
+        <select id="department" name="department" required>
+          <option value="">-- Select Department --</option>
+          <option value="General Medicine">General Medicine</option>
+          <option value="Cardiology">Cardiology</option>
+          <option value="Dermatology">Dermatology</option>
+          <option value="ENT">ENT (Ear, Nose, Throat)</option>
+          <option value="Orthopedics">Orthopedics</option>
+          <option value="Pediatrics">Pediatrics</option>
+          <option value="Gynecology">Gynecology</option>
+          <option value="Neurology">Neurology</option>
+          <option value="Psychiatry">Psychiatry</option>
+          <option value="Ophthalmology">Ophthalmology</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="symptoms">
+          <i class="fas fa-notes-medical"></i> Symptoms/Reason for Visit (Optional)
+        </label>
+        <textarea id="symptoms" name="symptoms" rows="4" placeholder="Briefly describe your symptoms or reason for the appointment"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="terms" name="terms" required />
+          <span class="checkmark"></span>
+          I agree to the <a href="#" style="color: var(--primary-color);">Terms and Conditions</a> and <a href="#" style="color: var(--primary-color);">Privacy Policy</a>
+        </label>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        <i class="fas fa-calendar-check"></i> Confirm Booking
+      </button>
+    </form>
+
+    <div class="booking-info">
+      <h3><i class="fas fa-info-circle"></i> Important Information</h3>
+      <ul>
+        <li><i class="fas fa-clock"></i> Please arrive 15 minutes before your scheduled appointment</li>
+        <li><i class="fas fa-id-card"></i> Bring a valid ID and any relevant medical documents</li>
+        <li><i class="fas fa-phone"></i> You will receive a confirmation call within 2 hours</li>
+        <li><i class="fas fa-calendar-times"></i> Cancellations must be made at least 24 hours in advance</li>
+        <li><i class="fas fa-shield-alt"></i> All consultations are confidential and secure</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <i class="fas fa-heartbeat"></i>
+            <span>MediHelp</span>
+          </div>
+          <p>Your trusted healthcare partner</p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="book.html">Book</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> info@medihelp.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 MediHelp. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      cursor: pointer;
+      line-height: 1.5;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+
+    .submit-btn {
+      background: var(--gradient);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+    }
+
+    .booking-info {
+      background: var(--bg-white);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      margin-top: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .booking-info h3 {
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .booking-info ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .booking-info li {
+      padding: 0.5rem 0;
+      color: var(--text-dark);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .booking-info li i {
+      color: var(--primary-color);
+      margin-top: 0.2rem;
+    }
+  </style>
+</body>
+</html>
